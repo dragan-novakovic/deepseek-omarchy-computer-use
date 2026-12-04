@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Omarchy computer use">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1f27"/>
+      <stop offset="1" stop-color="#0c0e12"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6f6a"/>
+      <stop offset="1" stop-color="#17322f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <rect x="20" y="28" width="88" height="58" rx="8" fill="url(#screen)" stroke="#67d6c6" stroke-width="3"/>
+  <path d="M20 44h88" stroke="#67d6c6" stroke-width="3" opacity="0.6"/>
+  <circle cx="29" cy="36" r="2.6" fill="#67d6c6"/>
+  <circle cx="38" cy="36" r="2.6" fill="#67d6c6" opacity="0.7"/>
+  <circle cx="47" cy="36" r="2.6" fill="#67d6c6" opacity="0.45"/>
+  <path d="M52 96h24l4 12H48z" fill="#67d6c6" opacity="0.85"/>
+  <rect x="38" y="106" width="52" height="5" rx="2.5" fill="#67d6c6" opacity="0.5"/>
+  <g stroke="#f5f7fa" stroke-width="4" stroke-linecap="round">
+    <path d="M84 62v14"/>
+    <path d="M77 69h14"/>
+  </g>
+  <path d="M74 84l8-9 6 8-6 6z" fill="#f5f7fa" stroke="#0c0e12" stroke-width="2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,7 @@
+- insert:
+    - id: omarchy-computer-use
+      name: deepseek-omarchy-computer-use
+      config:
+        consentMode: ask
+        captureBackend: grim
+        pointerBackend: uinput

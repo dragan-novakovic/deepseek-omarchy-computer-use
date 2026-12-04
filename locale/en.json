@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Omarchy computer use",
+    "description": "Lets the agent see and operate your Omarchy desktop: window screenshots with coordinate mapping, window discovery, pointer, keyboard and clipboard input, per-application consent and an audit log.",
+    "detail": "docs/DETAIL.md"
+  }
+}

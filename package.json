@@ -1,0 +1,45 @@
+{
+  "name": "deepseek-omarchy-computer-use",
+  "version": "0.1.0",
+  "description": "Computer use for DeepSeek Harness on Omarchy/Hyprland: screenshots, windows, pointer, keyboard, clipboard, per-app consent and an audit log",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "linux"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "computer-use",
+    "hyprland",
+    "omarchy",
+    "wayland"
+  ],
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}
