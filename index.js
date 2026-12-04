@@ -146,12 +146,15 @@ async function handleCommand(ctx, config, states, invocation) {
           state.allowed.delete(`app:${target}`)
         }
         await recordAudit({ session: state.sessionId, action: 'revoke', target, removed: before - state.allowed.size, source: 'command' })
-        return {
-          kind: 'success',
-          text: before === state.allowed.size
-            ? `No grant for "${target}" was recorded in this session.`
-            : `Revoked access for "${target}". The next request asks again.`,
+        if (before === state.allowed.size) {
+          return {
+            kind: 'success',
+            text: target === 'all'
+              ? 'No grants were recorded in this session.'
+              : `No grant for "${target}" was recorded in this session.`,
+          }
         }
+        return { kind: 'success', text: `Revoked access for "${target}". The next request asks again.` }
       }
       case 'audit': {
         const limit = Math.max(1, Math.min(100, Number.parseInt(rest[0] ?? '10', 10) || 10))
