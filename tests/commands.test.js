@@ -60,6 +60,8 @@ test('/cu status, revoke and audit report session state', async () => {
   const { command, agent } = harness()
   const status = await command.handler({ agent, rawInput: 'status', signal: new AbortController().signal })
   assert.match(status.text, /Consent mode: allow/)
+  assert.match(status.text, /Allowed: all applications/)
+  assert.match(status.text, /Activity: idle/)
 
   const revokeMissing = await command.handler({ agent, rawInput: 'revoke firefox', signal: new AbortController().signal })
   assert.match(revokeMissing.text, /No grant/)
@@ -72,4 +74,17 @@ test('/cu status, revoke and audit report session state', async () => {
 
   const help = await command.handler({ agent, rawInput: 'nonsense', signal: new AbortController().signal })
   assert.match(help.text, /Usage: \/cu status/)
+})
+
+test('/cu stop all stops existing and newly created sessions', async () => {
+  const { tools, command, agent } = harness()
+  const stopped = await command.handler({ agent, rawInput: 'stop all', signal: new AbortController().signal })
+  assert.match(stopped.text, /every session/)
+  const other = { agent: { id: 'other-session' }, callId: 'call-2', signal: new AbortController().signal }
+  await assert.rejects(
+    tools.get('omarchy_clipboard').execute({ action: 'read' }, other),
+    /stopped/,
+  )
+  const resumed = await command.handler({ agent, rawInput: 'resume all', signal: new AbortController().signal })
+  assert.match(resumed.text, /every live session/)
 })
