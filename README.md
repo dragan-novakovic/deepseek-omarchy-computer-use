@@ -179,6 +179,9 @@ monitors with gaps reject image coordinates in the gaps instead of clicking thro
 
 ## Development
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, local installation into
+a profile and pull request expectations. Run the checks from the repository root:
+
 ```sh
 node --test tests/
 python3 -m py_compile scripts/uinput-helper.py
